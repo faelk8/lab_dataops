@@ -1,0 +1,8 @@
+name: dataops_ai
+database: default
+storage: file:///tmp/dataops-ai-sdp-storage
+libraries:
+  - glob:
+      include: pipelines/**
+configuration:
+  spark.sql.shuffle.partitions: "1"
