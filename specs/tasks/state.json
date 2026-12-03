@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T13:36:10.271Z",
+  "updated_at": "2026-12-03T17:32:20.769Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -290,6 +290,70 @@
         }
       ],
       "agent_assigned": "lakehouse"
+    },
+    "OBS-001": {
+      "title": "Persistir incidentes e exibir dashboard local",
+      "agent": "observability",
+      "issue": "#8",
+      "complexity": "alta",
+      "phase": "development",
+      "final_stage": "none",
+      "priority": 1,
+      "depends_on": [
+        "LAKE-001"
+      ],
+      "owned_paths": [
+        "pyproject.toml",
+        "poetry.lock",
+        "Dockerfile",
+        "alembic.ini",
+        "migrations/**",
+        "src/dataops_ai/application/incidents/**",
+        "src/dataops_ai/domain/incidents/**",
+        "src/dataops_ai/infrastructure/incidents/**",
+        "src/dataops_ai/dashboard/**",
+        "src/dataops_ai/cli.py",
+        "tests/unit/incidents/**",
+        "tests/integration/incidents/**",
+        "tests/infrastructure/test_cli.py",
+        "tests/infrastructure/test_incident_cli.py",
+        "src/dataops_ai/application/quality/policy_config.py",
+        "src/dataops_ai/domain/quality/__init__.py",
+        "tests/unit/quality/test_policy_config.py"
+      ],
+      "touches_lockfile": true,
+      "runs_alone": true,
+      "spec": "specs/tasks/backlog/OBS-001.md",
+      "status": "validated",
+      "attempt": 1,
+      "updated_at": "2026-12-03T17:32:20.769Z",
+      "implementation": {
+        "status": "done",
+        "summary": null,
+        "report": "specs/tasks/reports/OBS-001/attempt-1.md",
+        "started_at": "2026-12-03T17:32:20.726Z",
+        "finished_at": "2026-12-03T17:32:20.747Z"
+      },
+      "validation": {
+        "status": "passed",
+        "attempt": 1,
+        "summary": "Revisão raiz: 72 testes passaram, 6 skips Spark; lint/tipos passaram; HTTP e Docker conferidos. Issue #8 criada pelo terminal.",
+        "report": "specs/tasks/reports/OBS-001/attempt-1.md",
+        "source": "orchestrator",
+        "at": "2026-12-03T17:32:20.769Z"
+      },
+      "delivery": {
+        "status": "pending",
+        "report": null
+      },
+      "blockers": [],
+      "notes": [
+        {
+          "at": "2026-12-03T17:32:20.726Z",
+          "note": "Reconciliação da execução local e Issue #8 criada pelo gh."
+        }
+      ],
+      "agent_assigned": "observability"
     }
   },
   "log": [
@@ -492,6 +556,41 @@
     {
       "at": "2026-12-03T13:36:10.270Z",
       "task": "LAKE-001",
+      "from": "review",
+      "to": "validated",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T17:32:20.705Z",
+      "task": "OBS-001",
+      "from": null,
+      "to": "pending",
+      "note": "adicionada a partir do backlog"
+    },
+    {
+      "at": "2026-12-03T17:32:20.726Z",
+      "task": "OBS-001",
+      "from": "pending",
+      "to": "ready",
+      "note": "promovida automaticamente no despacho"
+    },
+    {
+      "at": "2026-12-03T17:32:20.726Z",
+      "task": "OBS-001",
+      "from": "ready",
+      "to": "in_progress",
+      "note": "Reconciliação da execução local e Issue #8 criada pelo gh."
+    },
+    {
+      "at": "2026-12-03T17:32:20.747Z",
+      "task": "OBS-001",
+      "from": "in_progress",
+      "to": "review",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T17:32:20.769Z",
+      "task": "OBS-001",
       "from": "review",
       "to": "validated",
       "note": null
