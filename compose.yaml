@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dataops-ai:local
+    init: true
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    volumes:
+      - ./data:/workspace/data:rw
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 4G
