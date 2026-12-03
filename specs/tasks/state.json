@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T12:32:27.452Z",
+  "updated_at": "2026-12-03T12:35:29.188Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -233,6 +233,60 @@
           "note": "Implementação iniciada após validação local de DATA-001."
         }
       ]
+    },
+    "LAKE-001": {
+      "title": "Integrar o pipeline Spark Declarative Bronze Silver Gold",
+      "agent": "lakehouse",
+      "issue": "#7",
+      "complexity": "alta",
+      "phase": "integration",
+      "final_stage": "none",
+      "priority": 1,
+      "depends_on": [
+        "QUALITY-001"
+      ],
+      "owned_paths": [
+        "spark-pipeline.yml",
+        "pipelines/**",
+        "src/dataops_ai/infrastructure/pipelines/**",
+        "tests/integration/pipelines/**",
+        "tests/contracts/pipeline_contracts/**",
+        "data/warehouse/.gitkeep"
+      ],
+      "touches_lockfile": false,
+      "runs_alone": true,
+      "spec": "specs/tasks/backlog/LAKE-001.md",
+      "status": "in_progress",
+      "attempt": 1,
+      "updated_at": "2026-12-03T12:35:29.188Z",
+      "implementation": {
+        "status": "in_progress",
+        "summary": null,
+        "report": null,
+        "started_at": "2026-12-03T12:35:29.188Z"
+      },
+      "validation": {
+        "status": "not_started",
+        "attempt": 0,
+        "summary": null,
+        "report": null
+      },
+      "delivery": {
+        "status": "pending",
+        "report": null
+      },
+      "blockers": [],
+      "notes": [
+        {
+          "at": "2026-12-03T12:35:29.167Z",
+          "note": "QUALITY-001 (#5) validada localmente; Issue #7 aberta e branch preparada."
+        },
+        {
+          "at": "2026-12-03T12:35:29.188Z",
+          "note": "Implementação iniciada após validação local de QUALITY-001."
+        }
+      ],
+      "agent_assigned": "lakehouse"
     }
   },
   "log": [
@@ -403,6 +457,27 @@
       "from": "review",
       "to": "validated",
       "note": null
+    },
+    {
+      "at": "2026-12-03T12:35:20.262Z",
+      "task": "LAKE-001",
+      "from": null,
+      "to": "pending",
+      "note": "adicionada a partir do backlog"
+    },
+    {
+      "at": "2026-12-03T12:35:29.167Z",
+      "task": "LAKE-001",
+      "from": "pending",
+      "to": "ready",
+      "note": "QUALITY-001 (#5) validada localmente; Issue #7 aberta e branch preparada."
+    },
+    {
+      "at": "2026-12-03T12:35:29.188Z",
+      "task": "LAKE-001",
+      "from": "ready",
+      "to": "in_progress",
+      "note": "Implementação iniciada após validação local de QUALITY-001."
     }
   ]
 }
