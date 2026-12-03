@@ -22,18 +22,18 @@ marcadas `completed` após conferência do merge.
 
 ## Grafo da iteração 1
 
-As Issues são abertas conforme cada dependência passa pela validação local. A Issue #3 (INFRA-001) segue PLAN-001.
+As Issues são abertas após validação local da dependência anterior; sem PR intermediária. `QUALITY-001` (#6) segue `DATA-001` (#4).
 
 ```text
-PLAN-001 (#1) ─▶ INFRA-001 (#3) ─▶ DATA-001 (#4) ─▶ QUALITY-001 ─▶ LAKE-001 ─▶ OBS-001 ─▶ VAL-001 ─▶ DOC-001 (fim do projeto)
+PLAN-001 (#1) ─▶ INFRA-001 (#3) ─▶ DATA-001 (#4) ─▶ QUALITY-001 (#6) ─▶ LAKE-001 ─▶ OBS-001 ─▶ VAL-001 ─▶ DOC-001 (fim do projeto)
 ```
 
 | Ordem | Tarefa | Desbloqueia |
 |---|---|---|
 | 1 | PLAN-001 (#1) | DATA-001 |
 | 2 | INFRA-001 (#3) | DATA-001 (#4) |
-| 3 | DATA-001 (#4) | QUALITY-001 |
-| 4 | QUALITY-001 | LAKE-001 |
+| 3 | DATA-001 (#4) | QUALITY-001 (#6) |
+| 4 | QUALITY-001 (#6) | LAKE-001 |
 | 5 | LAKE-001 | OBS-001 |
 | 6 | OBS-001 | VAL-001 |
 | 7 | VAL-001 | DOC-001 |

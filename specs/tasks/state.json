@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T12:16:30.348Z",
+  "updated_at": "2026-12-03T12:19:18.455Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -178,6 +178,59 @@
         }
       ],
       "agent_assigned": "data-engineer"
+    },
+    "QUALITY-001": {
+      "title": "Avaliar qualidade dos dados com regras determinísticas",
+      "agent": "data-quality",
+      "issue": "#6",
+      "complexity": "padrao",
+      "phase": "development",
+      "final_stage": "none",
+      "priority": 1,
+      "depends_on": [
+        "DATA-001"
+      ],
+      "owned_paths": [
+        "src/dataops_ai/domain/quality/**",
+        "src/dataops_ai/application/quality/**",
+        "src/dataops_ai/cli.py",
+        "tests/unit/quality/**",
+        "tests/contracts/test_quality_policies.py"
+      ],
+      "touches_lockfile": false,
+      "runs_alone": true,
+      "spec": "specs/tasks/backlog/QUALITY-001.md",
+      "status": "in_progress",
+      "attempt": 1,
+      "updated_at": "2026-12-03T12:19:18.455Z",
+      "implementation": {
+        "status": "in_progress",
+        "summary": null,
+        "report": null,
+        "started_at": "2026-12-03T12:19:18.455Z"
+      },
+      "validation": {
+        "status": "not_started",
+        "attempt": 0,
+        "summary": null,
+        "report": null
+      },
+      "delivery": {
+        "status": "pending",
+        "report": null
+      },
+      "blockers": [],
+      "notes": [
+        {
+          "at": "2026-12-03T12:19:18.434Z",
+          "note": "DATA-001 validada localmente; Issue #6 aberta e branch preparada."
+        },
+        {
+          "at": "2026-12-03T12:19:18.455Z",
+          "note": "Implementação iniciada após validação local de DATA-001."
+        }
+      ],
+      "agent_assigned": "data-quality"
     }
   },
   "log": [
@@ -313,6 +366,27 @@
       "from": "review",
       "to": "validated",
       "note": null
+    },
+    {
+      "at": "2026-12-03T12:19:18.394Z",
+      "task": "QUALITY-001",
+      "from": null,
+      "to": "pending",
+      "note": "adicionada a partir do backlog"
+    },
+    {
+      "at": "2026-12-03T12:19:18.434Z",
+      "task": "QUALITY-001",
+      "from": "pending",
+      "to": "ready",
+      "note": "DATA-001 validada localmente; Issue #6 aberta e branch preparada."
+    },
+    {
+      "at": "2026-12-03T12:19:18.455Z",
+      "task": "QUALITY-001",
+      "from": "ready",
+      "to": "in_progress",
+      "note": "Implementação iniciada após validação local de DATA-001."
     }
   ]
 }
