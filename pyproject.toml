@@ -8,6 +8,9 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
   "pandas>=2.2.3,<3.0",
   "pyspark[pipelines]==4.2.0",
+  "sqlalchemy (>=2.0,<3)",
+  "alembic (>=1.13,<2)",
+  "streamlit (>=1.40,<2)",
 ]
 
 [project.scripts]
