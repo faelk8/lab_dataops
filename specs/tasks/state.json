@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T12:19:18.455Z",
+  "updated_at": "2026-12-03T12:32:27.452Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -182,7 +182,7 @@
     "QUALITY-001": {
       "title": "Avaliar qualidade dos dados com regras determinísticas",
       "agent": "data-quality",
-      "issue": "#6",
+      "issue": "#5",
       "complexity": "padrao",
       "phase": "development",
       "final_stage": "none",
@@ -200,20 +200,23 @@
       "touches_lockfile": false,
       "runs_alone": true,
       "spec": "specs/tasks/backlog/QUALITY-001.md",
-      "status": "in_progress",
+      "status": "validated",
       "attempt": 1,
-      "updated_at": "2026-12-03T12:19:18.455Z",
+      "updated_at": "2026-12-03T12:30:54.959Z",
       "implementation": {
-        "status": "in_progress",
-        "summary": null,
-        "report": null,
-        "started_at": "2026-12-03T12:19:18.455Z"
+        "status": "done",
+        "summary": "Executor concluiu política e avaliador, com relatório e 54 testes; revisão independente do agente raiz em andamento.",
+        "report": "specs/tasks/reports/QUALITY-001/attempt-1.md",
+        "started_at": "2026-12-03T12:19:18.455Z",
+        "finished_at": "2026-12-03T12:30:54.938Z"
       },
       "validation": {
-        "status": "not_started",
-        "attempt": 0,
-        "summary": null,
-        "report": null
+        "status": "passed",
+        "attempt": 1,
+        "summary": "Revisão raiz: 54 testes passaram; Poetry, Ruff, formatação, mypy, validação do backlog e diff-check passaram.",
+        "report": "specs/tasks/reports/QUALITY-001/attempt-1.md",
+        "source": "orchestrator",
+        "at": "2026-12-03T12:30:54.959Z"
       },
       "delivery": {
         "status": "pending",
@@ -229,8 +232,7 @@
           "at": "2026-12-03T12:19:18.455Z",
           "note": "Implementação iniciada após validação local de DATA-001."
         }
-      ],
-      "agent_assigned": "data-quality"
+      ]
     }
   },
   "log": [
@@ -387,6 +389,20 @@
       "from": "ready",
       "to": "in_progress",
       "note": "Implementação iniciada após validação local de DATA-001."
+    },
+    {
+      "at": "2026-12-03T12:30:54.938Z",
+      "task": "QUALITY-001",
+      "from": "in_progress",
+      "to": "review",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T12:30:54.959Z",
+      "task": "QUALITY-001",
+      "from": "review",
+      "to": "validated",
+      "note": null
     }
   ]
 }

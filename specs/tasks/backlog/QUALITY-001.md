@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Agente | data-quality |
-| Issue | #6 |
+| Issue | #5 |
 | Complexidade | padrao |
 | Fase | development |
 | Etapa final | nenhuma |

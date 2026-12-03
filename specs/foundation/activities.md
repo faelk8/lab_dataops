@@ -16,7 +16,7 @@
 | 1 | PLAN-001 | #1 | requisitos, compatibilidade, arquitetura, operação e estratégia de validação | nenhuma | validada localmente; aguarda integração final |
 | 2 | INFRA-001 | #3 | ambiente Python, PySpark/SDP, Docker e CI | PLAN-001 | validada localmente; branch publicada |
 | 3 | DATA-001 | #4 | contratos versionados e gerador sintético com manifesto independente | INFRA-001 (#3) | validada localmente; branch publicada |
-| 4 | QUALITY-001 | #6 | regras determinísticas e estados do pipeline | DATA-001 (#4) | pronta para execução |
+| 4 | QUALITY-001 | #5 | regras determinísticas e estados do pipeline | DATA-001 (#4) | validada localmente; branch em desenvolvimento |
 | 5 | LAKE-001 | criar após validação local da anterior | SDP Bronze/Silver/Gold e replays em Parquet | QUALITY-001 | aguardando gate |
 | 6 | OBS-001 | criar após validação local da anterior | persistência local de incidentes e dashboard | LAKE-001 | aguardando gate |
 | 7 | VAL-001 | criar após validação local da anterior | experimentos, matriz de confusão e smoke ponta a ponta | OBS-001 | aguardando gate |
