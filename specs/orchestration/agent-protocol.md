@@ -127,3 +127,7 @@ achados e nenhuma verificação obrigatória omitida. `request_changes` devolve 
 ## Mensagem de retorno
 
 Retorne somente o bloco JSON e o caminho do relatório. Narrativa adicional fica no arquivo.
+
+## Arquivos ignorados e dados locais
+
+Todos os agentes preservam literalmente regras existentes do `.gitignore` e não usam `git add -f`. `data/` e cópias de dados operacionais ficam somente locais. Raiz confere rastreamento e diff remoto. Consulte AGENTS.md antes de agir.

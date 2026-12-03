@@ -54,3 +54,9 @@ e não reconstrua decisões já registradas.
   `-> None`; comentários registram intenção, regras ou pontos úteis à depuração.
 - Tarefas simples usam `gpt-6-luna`, tarefas padrão `gpt-6.1-sol` e tarefas de alta complexidade
   `gpt-6-astra`, salvo indisponibilidade registrada.
+
+## Preservação de ignore e dados locais
+
+- Regra universal de Rafael para todos os agentes: nunca remover, reescrever ou enfraquecer regras existentes em `.gitignore`; nunca contornar com `git add -f`. Arquivos ignorados são entregues localmente.
+- `data/` é exclusivamente local: gere fixtures e resultados pela CLI, não versione dados, bancos, Parquet, recibos nem placeholders dessa pasta. Se já rastreados, retire somente do índice com `git rm --cached`, preservando os arquivos locais.
+- Todo despacho de subagente deve transmitir esta regra. Ela também vale para cópias de dados operacionais em outras pastas.
