@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T11:44:42.203Z",
+  "updated_at": "2026-12-03T12:02:48.091Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -64,6 +64,62 @@
           "note": "AC-5 foi formalmente ajustado para manter o prompt local ignorado e as evidências versionadas. O modo sem PR intermediária foi testado isoladamente; a PR #2 foi encerrada sem merge conforme instrução do usuário."
         }
       ]
+    },
+    "INFRA-001": {
+      "title": "Ambiente Python e Docker",
+      "agent": "data-engineer",
+      "issue": "#3",
+      "complexity": "padrao",
+      "phase": "development",
+      "final_stage": "none",
+      "priority": 1,
+      "depends_on": [
+        "PLAN-001"
+      ],
+      "owned_paths": [
+        "pyproject.toml",
+        "poetry.lock",
+        "Dockerfile",
+        "compose.yaml",
+        ".dockerignore",
+        ".github/workflows/ci.yml",
+        "src/dataops_ai/**",
+        "tests/infrastructure/**",
+        "data/.gitkeep"
+      ],
+      "touches_lockfile": true,
+      "runs_alone": true,
+      "spec": "specs/tasks/backlog/INFRA-001.md",
+      "status": "validated",
+      "attempt": 1,
+      "updated_at": "2026-12-03T12:02:48.091Z",
+      "implementation": {
+        "status": "done",
+        "summary": "Executor concluiu implementação e relatório; revisão independente iniciada pelo agente raiz.",
+        "report": "specs/tasks/reports/INFRA-001/attempt-1.md",
+        "started_at": "2026-12-03T11:51:38.520Z",
+        "finished_at": "2026-12-03T12:02:48.072Z"
+      },
+      "validation": {
+        "status": "passed",
+        "attempt": 1,
+        "summary": "Revisão raiz: critérios confirmados; Poetry, pytest, Ruff, mypy, config Compose, CLI Spark e build/smoke Docker passaram.",
+        "report": "specs/tasks/reports/INFRA-001/attempt-1.md",
+        "source": "orchestrator",
+        "at": "2026-12-03T12:02:48.091Z"
+      },
+      "delivery": {
+        "status": "pending",
+        "report": null
+      },
+      "blockers": [],
+      "notes": [
+        {
+          "at": "2026-12-03T11:51:38.520Z",
+          "note": "Implementação iniciada após validação local de PLAN-001; Issue #3."
+        }
+      ],
+      "agent_assigned": "data-engineer"
     }
   },
   "log": [
@@ -129,6 +185,41 @@
       "from": "review",
       "to": "validated",
       "note": "AC-5 foi formalmente ajustado para manter o prompt local ignorado e as evidências versionadas. O modo sem PR intermediária foi testado isoladamente; a PR #2 foi encerrada sem merge conforme instrução do usuário."
+    },
+    {
+      "at": "2026-12-03T11:51:10.163Z",
+      "task": "INFRA-001",
+      "from": null,
+      "to": "pending",
+      "note": "adicionada a partir do backlog"
+    },
+    {
+      "at": "2026-12-03T11:51:38.520Z",
+      "task": "INFRA-001",
+      "from": "pending",
+      "to": "ready",
+      "note": "promovida automaticamente no despacho"
+    },
+    {
+      "at": "2026-12-03T11:51:38.520Z",
+      "task": "INFRA-001",
+      "from": "ready",
+      "to": "in_progress",
+      "note": "Implementação iniciada após validação local de PLAN-001; Issue #3."
+    },
+    {
+      "at": "2026-12-03T12:02:48.072Z",
+      "task": "INFRA-001",
+      "from": "in_progress",
+      "to": "review",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T12:02:48.091Z",
+      "task": "INFRA-001",
+      "from": "review",
+      "to": "validated",
+      "note": null
     }
   ]
 }

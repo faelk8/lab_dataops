@@ -22,20 +22,21 @@ marcadas `completed` após conferência do merge.
 
 ## Grafo da iteração 1
 
-O backlog atual contém somente a tarefa fundamental PLAN-001. A próxima Issue será aberta após PLAN-001 ser validada localmente e publicada em sua branch.
+As Issues são abertas conforme cada dependência passa pela validação local. A Issue #3 (INFRA-001) segue PLAN-001.
 
 ```text
-PLAN-001 (#1) ─▶ DATA-001 ─▶ QUALITY-001 ─▶ LAKE-001 ─▶ OBS-001 ─▶ VAL-001 ─▶ DOC-001 (fim do projeto)
+PLAN-001 (#1) ─▶ INFRA-001 (#3) ─▶ DATA-001 ─▶ QUALITY-001 ─▶ LAKE-001 ─▶ OBS-001 ─▶ VAL-001 ─▶ DOC-001 (fim do projeto)
 ```
 
 | Ordem | Tarefa | Desbloqueia |
 |---|---|---|
 | 1 | PLAN-001 (#1) | DATA-001 |
-| 2 | DATA-001 | QUALITY-001 |
-| 3 | QUALITY-001 | LAKE-001 |
-| 4 | LAKE-001 | OBS-001 |
-| 5 | OBS-001 | VAL-001 |
-| 6 | VAL-001 | DOC-001 |
+| 2 | INFRA-001 (#3) | DATA-001 |
+| 3 | DATA-001 | QUALITY-001 |
+| 4 | QUALITY-001 | LAKE-001 |
+| 5 | LAKE-001 | OBS-001 |
+| 6 | OBS-001 | VAL-001 |
+| 7 | VAL-001 | DOC-001 |
 
 `node specs/orchestration/tasks.mjs ready` informa tarefas elegíveis. Despache uma por vez; enquanto houver implementação ou entrega
 pendente, nenhuma outra tarefa é liberada.

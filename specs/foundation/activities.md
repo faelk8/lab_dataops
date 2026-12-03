@@ -14,12 +14,13 @@
 | Ordem | ID | Issue | Resultado | Dependência | Estado |
 |---:|---|---:|---|---|---|
 | 1 | PLAN-001 | #1 | requisitos, compatibilidade, arquitetura, operação e estratégia de validação | nenhuma | validada localmente; aguarda commit/push |
-| 2 | DATA-001 | criar após validação local da #1 | contrato canônico e gerador sintético com manifesto independente | PLAN-001 | aguardando gate |
-| 3 | QUALITY-001 | criar após validação local da anterior | regras determinísticas e estados do pipeline | DATA-001 | aguardando gate |
-| 4 | LAKE-001 | criar após validação local da anterior | SDP Bronze/Silver/Gold e replays em Parquet | QUALITY-001 | aguardando gate |
-| 5 | OBS-001 | criar após validação local da anterior | persistência local de incidentes e dashboard | LAKE-001 | aguardando gate |
-| 6 | VAL-001 | criar após validação local da anterior | experimentos, matriz de confusão e smoke ponta a ponta | OBS-001 | aguardando gate |
-| 7 | DOC-001 | criar ao terminar código e validação | documentação final e atualização do README/prompt | VAL-001 | etapa final |
+| 2 | INFRA-001 | #3 | ambiente Python, PySpark/SDP, Docker e CI | PLAN-001 | em desenvolvimento |
+| 3 | DATA-001 | criar após validação local da anterior | contrato canônico e gerador sintético com manifesto independente | INFRA-001 | aguardando gate |
+| 4 | QUALITY-001 | criar após validação local da anterior | regras determinísticas e estados do pipeline | DATA-001 | aguardando gate |
+| 5 | LAKE-001 | criar após validação local da anterior | SDP Bronze/Silver/Gold e replays em Parquet | QUALITY-001 | aguardando gate |
+| 6 | OBS-001 | criar após validação local da anterior | persistência local de incidentes e dashboard | LAKE-001 | aguardando gate |
+| 7 | VAL-001 | criar após validação local da anterior | experimentos, matriz de confusão e smoke ponta a ponta | OBS-001 | aguardando gate |
+| 8 | DOC-001 | criar ao terminar código e validação | documentação final e atualização do README/prompt | VAL-001 | etapa final |
 
 Issues futuras não foram criadas: abrir cada Issue após a validação local de sua dependência. Registrar dependências pelos IDs e números das Issues; manter Issues abertas até a PR final integrar o projeto. Consultar o maior número existente por prefixo e reutilizar labels existentes.
 
