@@ -28,11 +28,10 @@ todo código que pertence à entrega e reconcilie cada arquivo restante com outr
 Depois do push, confirme que commits e arquivos de código aparecem no diff remoto. Omissões impedem declarar
 a publicação e a tarefa concluídas. Commits independentes de testes ou documentação continuam separados.
 
-Após cada alteração aprovada por Rafael, envie o commit validado à branch da Issue e confira SHA e todos os
-arquivos no remoto. Abra a PR após finalizar código, testes e documentação pertinente; a revisão independente
-recai sobre o SHA final. Só avance à próxima tarefa após merge, conferência dos arquivos na `main` remota,
-encerramento da Issue e limpeza segura da branch. Registre `validated` após os testes e `completed` somente
-com o relatório de entrega remota.
+Rafael autorizou integralmente commits, pushes e Issues deste projeto; não solicitar aprovações repetidas. Envie
+commits validados à branch da Issue e confira SHA/arquivos remotos. Não abra PR intermediária; após completar
+código e testes, crie uma PR final, confirme integração na `main`, encerre Issues e limpe branches seguras.
+Registre `validated` após os testes e `completed` somente com o relatório de entrega remota.
 
 ## Arquitetura e código
 

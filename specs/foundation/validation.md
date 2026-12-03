@@ -31,5 +31,5 @@ Nesta fase foram executados `git status`, leitura de versões locais, `spark-pip
 - Atividades têm IDs, Issues, dependências e gates.
 - Arquitetura, operação, dados e recursos estão descritos.
 - Dependências não comprovadas constam como pendência, sem decisão inventada.
-- Código permanece bloqueado até `PLAN-001` validada e entrega da Issue #1 concluída.
+- Código permanece bloqueado até `PLAN-001` validada localmente e commits planejados publicados na branch da Issue #1.
 - README/documentação final e atualização editorial ocorrem depois do código e testes, conforme pedido.

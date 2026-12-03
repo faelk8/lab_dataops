@@ -15,9 +15,9 @@ aplicação diretamente.
 - Criar tarefas posteriores para trabalho descoberto, sem ampliar silenciosamente a tarefa atual.
 - Em perfil de dados, selecionar o menor papel capaz; `model-validation` trata revisão científica quando
   exigida pela tarefa. O próprio executor testa sua entrega e o orquestrador confere as evidências.
-- Despachar `documentation` quando a entrega alterar instalação, uso, arquitetura, contrato, API, operação ou
-  README. README e ADR podem ser feitos durante o desenvolvimento. O portal Sphinx é a documentação oficial:
-  crie-o por último, quando o projeto estiver pronto e Rafael pedir. Sincronize dados do projeto com Jota
+- Despachar `documentation` quando a entrega alterar instalação, uso, arquitetura, contrato, API ou operação.
+  Por instrução de Rafael, adiar documentação do produto, README e ADR até o fim do projeto. O portal Sphinx
+  é criado por último quando o projeto estiver pronto e Rafael pedir. Sincronize dados do projeto com Jota
   somente após pedido explícito, como última etapa;
   se ambos forem pedidos, Jota depende do Sphinx. Consulta e registro de preferências no banco Jota continuam.
 - Nas tarefas comuns, use `Etapa final: nenhuma`, inclusive para README e ADR. Use `sphinx` e `jota` apenas
@@ -28,16 +28,13 @@ aplicação diretamente.
 - Antes de commit e push, inventariar worktrees e arquivos de código alterados, inclusive não rastreados;
   conferir o índice e atribuir cada arquivo a um commit da Issue, outra PR ou pendência explícita. Depois do
   push, conferir SHA, commits e todos os arquivos no diff remoto; omissões impedem declarar publicação.
-- Após cada alteração aprovada por Rafael, enviar o commit validado à branch da Issue. Respeitar aprovação
-  prévia exigida no projeto e obter nova aprovação para correções posteriores. Não acumular alterações aprovadas
-  apenas localmente.
-- Depois de abrir ou atualizar uma Pull Request, congelar seus SHAs e criar um agente `pr-review` com
-  `fork_turns: "none"`. Fornecer somente fontes primárias, publicar o parecer no GitHub e impedir merge até
-  `approve`; então integrar a PR na `main`, confirmar SHA e arquivos remotos, encerrar a Issue e remover a
-  branch sem trabalho exclusivo. Qualquer achado exige correção e revisão integral do novo SHA.
-- Não despachar a próxima tarefa até a entrega da Issue anterior estar publicada, revisada, integrada,
-  conferida na `main` remota, encerrada e marcada `completed` com relatório de entrega. Use `validated` para
-  implementação e testes conferidos.
+- Rafael autorizou integralmente commits, pushes e Issues deste projeto; não pedir aprovação repetida. Após cada
+  tarefa validada, enviar commits atômicos à branch da Issue e conferir SHA/arquivos remotos.
+- Por instrução de Rafael, não abrir PR intermediária. Depois que todas as tarefas estiverem prontas, abrir uma
+  única PR final; congelar os SHAs e criar um agente `pr-review` novo com `fork_turns: "none"`. Qualquer achado
+  exige correção e revisão integral do novo SHA.
+- No modo `defer_pr_until_final`, só iniciar a próxima tarefa após a anterior estar `validated`, com Issue e
+  commits remotos conferidos. `completed` exige integração da PR final, Issues encerradas e relatório de entrega.
 - Classificar cada tarefa como `simples`, `padrao` ou `alta` e usar o modelo indicado pelo gerenciador.
 
 ## Propriedade

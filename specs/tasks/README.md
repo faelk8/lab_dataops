@@ -14,12 +14,15 @@
 Consulte [workflow.md](../orchestration/workflow.md) para transições e retomada.
 
 Cada tarefa possui Issue prévia e complexidade. O gate `fundamental` exige que requisitos, tecnologias,
-atividades, organização, arquitetura e funcionamento estejam concluídos e validados antes do desenvolvimento.
+atividades, organização, arquitetura e funcionamento estejam validados antes do desenvolvimento. Por instrução
+de Rafael, as tarefas dependentes avançam após validação local e são rastreadas por Issues, sem PR intermediária.
+Uma única PR final será aberta quando código e testes do projeto estiverem prontos; só então tarefas podem ser
+marcadas `completed` após conferência do merge.
 `ready --json` informa também o modelo econômico indicado para cada despacho.
 
 ## Grafo da iteração 1
 
-O backlog atual contém somente a tarefa fundamental PLAN-001. As Issues dependentes só serão abertas após a conclusão da entrega anterior.
+O backlog atual contém somente a tarefa fundamental PLAN-001. A próxima Issue será aberta após PLAN-001 ser validada localmente e publicada em sua branch.
 
 ```text
 PLAN-001 (#1) ─▶ DATA-001 ─▶ QUALITY-001 ─▶ LAKE-001 ─▶ OBS-001 ─▶ VAL-001 ─▶ DOC-001 (fim do projeto)

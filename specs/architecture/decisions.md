@@ -8,10 +8,11 @@ orquestrador, com o usuário, altera este arquivo. Agentes registram `decision_n
 | ID | Decisão | Estado | Origem |
 |---|---|---|---|
 | D-001 | O agente raiz do Codex invocado com `$spec-orchestration` é o orquestrador. Ele cria subagentes dinamicamente. Somente o orquestrador altera `state.json` por `node specs/orchestration/tasks.mjs`; subagentes escrevem relatórios. A concorrência é isolada por caminhos e recursos próprios | accepted | usuário, 2026-12-03 |
-| D-002 | Somente o agente raiz altera Git ou GitHub. Toda tarefa e todo commit possuem Issue prévia e referência `Refs #N`; commits são pequenos, atômicos e separados por responsabilidade. A Issue é encerrada após conferir o merge | accepted | usuário, 2026-12-03 |
-| D-003 | Antes do planejamento, confirme ou crie o repositório GitHub privado com o nome da pasta. A fase `fundamental` é obrigatória e bloqueia desenvolvimento até ser concluída e validada | accepted | usuário, 2026-12-03 |
+| D-002 | Somente o agente raiz altera Git ou GitHub. Toda tarefa e todo commit possuem Issue prévia e referência `Refs #N`; commits são pequenos e atômicos. Por orientação explícita de Rafael, tarefas do projeto são rastreadas por Issues e validadas sequencialmente sem PR intermediária; uma PR final integra o projeto completo. Nenhuma tarefa fica `completed` antes do merge final | accepted | usuário, 2026-12-03 |
+| D-003 | Antes do planejamento, confirme o remoto GitHub. A fase `fundamental` é obrigatória e bloqueia desenvolvimento até todas as tarefas estarem validadas localmente | accepted | usuário, 2026-12-03 |
 | D-004 | O projeto executa em Docker, aplica Clean Architecture, Clean Code, SOLID e inversão de dependências; SQLAlchemy é encapsulado com pool controlado e sessões sempre encerradas; contratos de dados são padronizados e tipados | accepted | usuário, 2026-12-03 |
 | D-005 | Não produzir documentação de projeto antes de código e testes concluídos; documentação final fica na última etapa. Não sincronizar o projeto com Jota | accepted | usuário, 2026-12-03 |
+| D-009 | Acompanhar desenvolvimento por Issues sem PR intermediária. Validar tarefas sequencialmente e abrir uma única PR final quando o projeto estiver pronto | accepted | usuário, 2026-12-03 |
 
 ## Suposições de produto
 

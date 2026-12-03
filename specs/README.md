@@ -27,18 +27,14 @@ Fonte central de arquitetura, convenções, contratos, tarefas e estado de orque
 Fora de `specs/`, `AGENTS.md` direciona o Codex para este fluxo. Subagentes são criados dinamicamente pelo
 agente raiz e recebem o arquivo de papel aplicável.
 
-Cada executor testa sua tarefa; o orquestrador confere as evidências. README e ADRs podem ser feitos durante
-o desenvolvimento. Sphinx é a documentação oficial, criada por último com projeto pronto e após pedido de
-Rafael. A sincronização de dados com Jota ocorre por último somente quando ele
-pedir; consultas e registros de preferências no banco Jota seguem disponíveis. A Pull Request é aberta só
-com a entrega concluída; o agente raiz cria `pr-review` em contexto limpo para revisar o diff completo,
-testar e aplicar a metodologia de segurança. Qualquer achado devolve a PR para correção; checks
-obrigatórios impedidos bloqueiam o gate, e somente `approve` sem achados permite integrar a PR na `main` e
-remover sua branch após confirmar que não há trabalho exclusivo.
+Cada executor testa sua tarefa; o orquestrador confere as evidências. Por instrução de Rafael, Issues rastreiam
+o trabalho sem PR intermediária. Tarefas dependentes avançam após validação local; uma PR final será aberta
+somente quando o projeto estiver pronto e revisada em contexto limpo. README e documentação do produto ficam
+para a etapa final; não sincronizar dados do projeto com Jota. A consulta global de preferências continua ativa.
 
-Após cada alteração aprovada, o agente raiz publica o commit validado na branch da Issue e confirma SHA e
-arquivos remotos. Antes da próxima tarefa, confirma merge, conteúdo na `main` remota, Issue encerrada e
-limpeza segura da branch. `validated` atesta a implementação; `completed` exige relatório da entrega remota.
+Após cada alteração validada, o agente raiz publica commits na branch da Issue e confere SHA/arquivos remotos.
+`validated` libera tarefas downstream neste projeto; `completed` exige o relatório da PR final integrada,
+Issues encerradas e branches limpas.
 
 ## Ordem de leitura
 

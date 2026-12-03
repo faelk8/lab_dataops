@@ -1,7 +1,7 @@
 # Fase fundamental
 
-Esta fase define o projeto antes do desenvolvimento. Nenhuma tarefa `development`, `integration` ou
-`validation` pode iniciar enquanto todas as tarefas `fundamental` não estiverem concluídas.
+Esta fase define o projeto antes do desenvolvimento. Neste projeto, tarefas `development`, `integration` ou
+`validation` aguardam todas as tarefas `fundamental` estarem `validated` localmente.
 
 ## Entregáveis obrigatórios
 

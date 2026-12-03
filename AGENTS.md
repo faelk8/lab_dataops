@@ -16,18 +16,17 @@ e não reconstrua decisões já registradas.
 - Numere títulos de Issues por tipo: `[ATI-001]`, `[BUG-001]`, `[DOC-001]`. Consulte todas as Issues,
   inclusive fechadas, para calcular o próximo número de cada prefixo. Registre dependências por ID e #Issue.
 - A fase `fundamental` levanta requisitos, tecnologias, atividades, organização, arquitetura e funcionamento.
-  Nenhum desenvolvimento começa antes de ela estar concluída e validada.
+  Neste projeto, desenvolvimento começa após a fase estar validada localmente.
 - Somente o orquestrador altera Git ou GitHub. Toda tarefa e todo commit possuem Issue prévia; use `Refs #N`.
   Commits são pequenos, atômicos e separados por responsabilidade. Encerre a Issue após verificar o merge.
-- Crie uma branch dedicada à Issue. Antes de commit e push, inventarie worktrees, todos os arquivos alterados e
-  índice; vincule cada arquivo a commit da Issue, outra PR ou pendência explícita. Após cada alteração aprovada
-  por Rafael, valide, crie commit e envie a branch; apresente cada alteração para aprovação antes do push. Confirme SHA,
-  commits e arquivos no diff remoto. Omissões impedem declarar a publicação.
-- Abra uma Pull Request etiquetada quando código, testes e documentação pertinente estiverem finalizados. O
-  agente `pr-review` revisa o SHA final. Após `approve` sem achados e demais aprovações exigidas, integre
-  a PR na `main`, confira SHA e arquivos remotos, encerre a Issue e remova a branch sem trabalho exclusivo.
-  Grave o relatório de entrega remota e marque `completed` somente depois desse ciclo. `validated`
-  indica implementação e testes conferidos; só inicie a próxima tarefa após `completed`.
+- Crie uma branch dedicada à Issue. Rafael autorizou integralmente commits, pushes e Issues deste projeto; não
+  solicite aprovação repetida. Antes de commit e push, inventarie worktrees, arquivos alterados e índice; vincule
+  cada arquivo a commit da Issue ou pendência explícita. Confirme SHA, commits e arquivos no diff remoto.
+  Omissões impedem declarar a publicação.
+- Por instrução de Rafael, não abra PR intermediária: acompanhe as tarefas por Issues e branches. Após todas as
+  tarefas, código e testes estarem prontos, abra uma PR final e use o revisor independente. Só então integre,
+  confira SHA e arquivos, encerre Issues e limpe branches. `validated` libera a próxima tarefa neste projeto;
+  `completed` exige o relatório da integração final.
 - O executor testa a própria tarefa e registra evidências; o orquestrador as confere sem agente validador por
   tarefa. Crie Sphinx ao fim do projeto somente quando Rafael pedir; sincronize dados do projeto com Jota
   por último somente quando ele pedir. Consulta e registro de preferências no banco Jota seguem disponíveis.
