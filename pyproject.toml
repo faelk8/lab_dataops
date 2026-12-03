@@ -1,0 +1,43 @@
+[project]
+name = "dataops-ai"
+version = "0.1.0"
+description = "Laboratório local de DataOps AI com dados sintéticos e execução reproduzível."
+authors = [{ name = "DataOps AI contributors" }]
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pandas>=2.2.3,<3.0",
+  "pyspark[pipelines]==4.2.0",
+]
+
+[project.scripts]
+dataops-ai = "dataops_ai.cli:main"
+
+[tool.poetry]
+packages = [{ include = "dataops_ai", from = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+mypy = "^1.18.2"
+pytest = "^8.4.2"
+ruff = "^0.14.5"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+files = ["src"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
