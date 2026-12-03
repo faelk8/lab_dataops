@@ -208,12 +208,16 @@ const norm = (p) => p.replace(/\/\*\*$/, '').replace(/\/\*$/, '');
 const overlaps = (a, b) => { const x = norm(a), y = norm(b); return x === y || x.startsWith(y + '/') || y.startsWith(x + '/'); };
 const pathConflict = (t1, t2) => t1.owned_paths.some((a) => t2.owned_paths.some((b) => overlaps(a, b)));
 const openBlockers = (t) => (t.blockers || []).filter((b) => !b.resolved_at);
-const depsDone = (state, t) => t.depends_on.every((d) => state.tasks[d]?.status === 'completed');
+const canAdvanceValidated = CONFIG.defer_pr_until_final === true;
+const depsDone = (state, t) => t.depends_on.every((d) => {
+  const status = state.tasks[d]?.status;
+  return status === 'completed' || (canAdvanceValidated && status === 'validated');
+});
 const unfinishedStartedTask = (state, exceptId = null) => Object.entries(state.tasks)
-  .find(([id, task]) => id !== exceptId && task.attempt > 0 && task.status !== 'completed');
+  .find(([id, task]) => id !== exceptId && task.attempt > 0 && task.status !== 'completed' && !(canAdvanceValidated && task.status === 'validated'));
 const foundationComplete = (state) => {
   const tasks = Object.values(state.tasks).filter((t) => t.phase === FOUNDATION_PHASE);
-  return tasks.length > 0 && tasks.every((t) => t.status === 'completed');
+  return tasks.length > 0 && tasks.every((t) => t.status === 'completed' || (canAdvanceValidated && t.status === 'validated'));
 };
 const phaseGateOpen = (state, t) => t.phase === FOUNDATION_PHASE || foundationComplete(state);
 const finalStageFor = (id, task) => id.startsWith('JOTA-') ? 'jota' : task.final_stage ?? (task.agent === 'documentation' ? 'sphinx' : 'none');

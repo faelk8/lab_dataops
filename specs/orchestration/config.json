@@ -29,6 +29,7 @@
     "alta": "gpt-6-astra"
   },
   "require_issue": true,
+  "defer_pr_until_final": true,
   "final_documentation": false,
   "foundation_phase": "fundamental",
   "blocker_types": [
