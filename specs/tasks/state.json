@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T18:25:11.246Z",
+  "updated_at": "2026-12-03T18:38:29.623Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -453,6 +453,53 @@
       "blockers": [],
       "notes": [],
       "agent_assigned": "documentation"
+    },
+    "DOC-002": {
+      "title": "Documentação completa e dados locais",
+      "agent": "documentation",
+      "issue": "#11",
+      "complexity": "alta",
+      "phase": "validation",
+      "final_stage": "sphinx",
+      "priority": 1,
+      "depends_on": [
+        "DOC-001"
+      ],
+      "owned_paths": [
+        "docs/**",
+        "README.md",
+        "comandos.txt",
+        "AGENTS.md",
+        "specs/agents/**",
+        "data/**"
+      ],
+      "touches_lockfile": false,
+      "runs_alone": true,
+      "spec": "specs/tasks/backlog/DOC-002.md",
+      "status": "validated",
+      "attempt": 1,
+      "updated_at": "2026-12-03T18:38:29.622Z",
+      "implementation": {
+        "status": "done",
+        "summary": null,
+        "report": "specs/tasks/reports/DOC-002/attempt-1.md",
+        "started_at": "2026-12-03T18:30:44.116Z",
+        "finished_at": "2026-12-03T18:38:29.600Z"
+      },
+      "validation": {
+        "status": "passed",
+        "attempt": 1,
+        "summary": "Build Sphinx estrito/links/HTTP passaram; dados locais preservados, pontas origin sem data, regra universal verificada.",
+        "report": "specs/tasks/reports/DOC-002/attempt-1.md",
+        "source": "orchestrator",
+        "at": "2026-12-03T18:38:29.622Z"
+      },
+      "delivery": {
+        "status": "pending",
+        "report": null
+      },
+      "blockers": [],
+      "notes": []
     }
   },
   "log": [
@@ -760,6 +807,41 @@
     {
       "at": "2026-12-03T18:25:11.246Z",
       "task": "DOC-001",
+      "from": "review",
+      "to": "validated",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T18:30:44.095Z",
+      "task": "DOC-002",
+      "from": null,
+      "to": "pending",
+      "note": "adicionada a partir do backlog"
+    },
+    {
+      "at": "2026-12-03T18:30:44.115Z",
+      "task": "DOC-002",
+      "from": "pending",
+      "to": "ready",
+      "note": "promovida automaticamente no despacho"
+    },
+    {
+      "at": "2026-12-03T18:30:44.116Z",
+      "task": "DOC-002",
+      "from": "ready",
+      "to": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T18:38:29.600Z",
+      "task": "DOC-002",
+      "from": "in_progress",
+      "to": "review",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T18:38:29.622Z",
+      "task": "DOC-002",
       "from": "review",
       "to": "validated",
       "note": null
