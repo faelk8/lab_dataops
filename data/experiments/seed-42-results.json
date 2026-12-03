@@ -1,0 +1,415 @@
+{
+  "seed": 42,
+  "clock_utc": "2025-01-01T01:00:00+00:00",
+  "records_per_dataset": 4,
+  "granularity": "uma decisão binária por cenário/dataset; qualquer violação é detecção",
+  "expected_mapping": "manifesto esperado != none; detector não recebe manifesto",
+  "matrix": {
+    "TP": 30,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3
+  },
+  "units": [
+    {
+      "run_id": "run-f0d498517299cd25",
+      "dataset_id": "orders",
+      "state": "healthy",
+      "detected": false,
+      "rules": [],
+      "scenario": "normal",
+      "expected": false,
+      "cell": "TN"
+    },
+    {
+      "run_id": "run-3c7b8df7a10bb04b",
+      "dataset_id": "payments",
+      "state": "healthy",
+      "detected": false,
+      "rules": [],
+      "scenario": "normal",
+      "expected": false,
+      "cell": "TN"
+    },
+    {
+      "run_id": "run-060b9353edf0c8f3",
+      "dataset_id": "products",
+      "state": "healthy",
+      "detected": false,
+      "rules": [],
+      "scenario": "normal",
+      "expected": false,
+      "cell": "TN"
+    },
+    {
+      "run_id": "run-edd2cf914ea28d7c",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "duplicates",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-9817d20f4730430d",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "duplicates",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-4abe9ceda8421b3a",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "duplicates",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-425b5ec462b8feb0",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "schema_drift_additive",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-d6731c6780c33949",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "schema_drift_additive",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-ff8fd1787b8889f2",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "schema_drift_additive",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-62444b09b0582cb1",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "schema_drift_incompatible",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-52a950f15c31c1df",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "schema_drift_incompatible",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-05d21afb5e87ed31",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "schema_drift_incompatible",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-33aa4c38d1906113",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "nulls_out_of_contract",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-c76b4b46e505d2a4",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "nulls_out_of_contract",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-0ed770c930fffa97",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema"
+      ],
+      "scenario": "nulls_out_of_contract",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-c2cf6f4d955b4ab4",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "ingestion_lag"
+      ],
+      "scenario": "late_arrival",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-6e6064f57d132bef",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "ingestion_lag"
+      ],
+      "scenario": "late_arrival",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-87100d4b412aee18",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "ingestion_lag"
+      ],
+      "scenario": "late_arrival",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-9ae120f4ea7feedf",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "freshness",
+        "volume"
+      ],
+      "scenario": "source_outage",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-3403759e2d146134",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "freshness",
+        "volume"
+      ],
+      "scenario": "source_outage",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-9b0637b26f1908e3",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "freshness",
+        "volume"
+      ],
+      "scenario": "source_outage",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-7653dc133c62370b",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "volume_spike",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-9847e02c40f2711f",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "volume_spike",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-de27d6c51e35d9d0",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "volume_spike",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-1c578aa7dffddb06",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "volume_drop",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-461489944300eca3",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "volume_drop",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-163edc05ea78b4be",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "volume"
+      ],
+      "scenario": "volume_drop",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-2f87f73d1b79fc48",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "range:unit_price"
+      ],
+      "scenario": "outlier",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-05b2340ff5591974",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "range:amount"
+      ],
+      "scenario": "outlier",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-8cf284fb461751bd",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "range:unit_price"
+      ],
+      "scenario": "outlier",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-5c5e6c35eedeef1d",
+      "dataset_id": "orders",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema",
+        "volume"
+      ],
+      "scenario": "corrupted_file",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-f195863a2db0463f",
+      "dataset_id": "payments",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema",
+        "volume"
+      ],
+      "scenario": "corrupted_file",
+      "expected": true,
+      "cell": "TP"
+    },
+    {
+      "run_id": "run-0e7426e492848601",
+      "dataset_id": "products",
+      "state": "failed",
+      "detected": true,
+      "rules": [
+        "schema",
+        "volume"
+      ],
+      "scenario": "corrupted_file",
+      "expected": true,
+      "cell": "TP"
+    }
+  ],
+  "processed_batches": 33,
+  "skipped_batches": 0,
+  "elapsed_seconds": 0.14818412000022363,
+  "timing_scope": "duração local do experimento; não é latência de detecção em produção"
+}
