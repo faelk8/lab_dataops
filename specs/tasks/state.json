@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T12:02:48.091Z",
+  "updated_at": "2026-12-03T12:04:58.329Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -120,6 +120,50 @@
         }
       ],
       "agent_assigned": "data-engineer"
+    },
+    "DATA-001": {
+      "title": "Gerar fixtures sintéticas e contratos de dados",
+      "agent": "data-engineer",
+      "issue": "#4",
+      "complexity": "padrao",
+      "phase": "development",
+      "final_stage": "none",
+      "priority": 1,
+      "depends_on": [
+        "INFRA-001"
+      ],
+      "owned_paths": [
+        "src/dataops_ai/domain/contracts/**",
+        "src/dataops_ai/infrastructure/generation/**",
+        "src/dataops_ai/cli.py",
+        "scripts/generate_demo_data.py",
+        "tests/contracts/**",
+        "tests/unit/generation/**",
+        "data/fixtures/**"
+      ],
+      "touches_lockfile": false,
+      "runs_alone": true,
+      "spec": "specs/tasks/backlog/DATA-001.md",
+      "status": "pending",
+      "attempt": 0,
+      "updated_at": "2026-12-03T12:04:58.329Z",
+      "implementation": {
+        "status": "not_started",
+        "summary": null,
+        "report": null
+      },
+      "validation": {
+        "status": "not_started",
+        "attempt": 0,
+        "summary": null,
+        "report": null
+      },
+      "delivery": {
+        "status": "pending",
+        "report": null
+      },
+      "blockers": [],
+      "notes": []
     }
   },
   "log": [
@@ -220,6 +264,13 @@
       "from": "review",
       "to": "validated",
       "note": null
+    },
+    {
+      "at": "2026-12-03T12:04:58.329Z",
+      "task": "DATA-001",
+      "from": null,
+      "to": "pending",
+      "note": "adicionada a partir do backlog"
     }
   ]
 }

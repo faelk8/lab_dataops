@@ -15,7 +15,7 @@
 |---:|---|---:|---|---|---|
 | 1 | PLAN-001 | #1 | requisitos, compatibilidade, arquitetura, operação e estratégia de validação | nenhuma | validada localmente; aguarda commit/push |
 | 2 | INFRA-001 | #3 | ambiente Python, PySpark/SDP, Docker e CI | PLAN-001 | em desenvolvimento |
-| 3 | DATA-001 | criar após validação local da anterior | contrato canônico e gerador sintético com manifesto independente | INFRA-001 | aguardando gate |
+| 3 | DATA-001 | #4 | contratos versionados e gerador sintético com manifesto independente | INFRA-001 (#3) | pronta após sync |
 | 4 | QUALITY-001 | criar após validação local da anterior | regras determinísticas e estados do pipeline | DATA-001 | aguardando gate |
 | 5 | LAKE-001 | criar após validação local da anterior | SDP Bronze/Silver/Gold e replays em Parquet | QUALITY-001 | aguardando gate |
 | 6 | OBS-001 | criar após validação local da anterior | persistência local de incidentes e dashboard | LAKE-001 | aguardando gate |
