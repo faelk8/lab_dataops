@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T17:32:20.769Z",
+  "updated_at": "2026-12-03T17:33:31.414Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -354,6 +354,51 @@
         }
       ],
       "agent_assigned": "observability"
+    },
+    "VAL-001": {
+      "title": "Experimento offline e validação ponta a ponta",
+      "agent": "data-engineer",
+      "issue": "#9",
+      "complexity": "alta",
+      "phase": "validation",
+      "final_stage": "none",
+      "priority": 1,
+      "depends_on": [
+        "OBS-001"
+      ],
+      "owned_paths": [
+        "src/dataops_ai/application/experiments/**",
+        "src/dataops_ai/infrastructure/ingestion/**",
+        "src/dataops_ai/infrastructure/pipelines/**",
+        "src/dataops_ai/cli.py",
+        "tests/unit/experiments/**",
+        "tests/integration/experiments/**",
+        "data/experiments/**",
+        "scripts/run_demo.py"
+      ],
+      "touches_lockfile": false,
+      "runs_alone": true,
+      "spec": "specs/tasks/backlog/VAL-001.md",
+      "status": "pending",
+      "attempt": 0,
+      "updated_at": "2026-12-03T17:33:31.414Z",
+      "implementation": {
+        "status": "not_started",
+        "summary": null,
+        "report": null
+      },
+      "validation": {
+        "status": "not_started",
+        "attempt": 0,
+        "summary": null,
+        "report": null
+      },
+      "delivery": {
+        "status": "pending",
+        "report": null
+      },
+      "blockers": [],
+      "notes": []
     }
   },
   "log": [
@@ -594,6 +639,13 @@
       "from": "review",
       "to": "validated",
       "note": null
+    },
+    {
+      "at": "2026-12-03T17:33:31.414Z",
+      "task": "VAL-001",
+      "from": null,
+      "to": "pending",
+      "note": "adicionada a partir do backlog"
     }
   ]
 }
