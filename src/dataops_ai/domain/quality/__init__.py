@@ -6,6 +6,7 @@ from dataops_ai.domain.quality.policy import (
     QualityViolation,
     RuleSeverity,
     RuleSpec,
+    Threshold,
     VolumeBounds,
 )
 
@@ -15,5 +16,6 @@ __all__ = [
     "QualityViolation",
     "RuleSeverity",
     "RuleSpec",
+    "Threshold",
     "VolumeBounds",
 ]
