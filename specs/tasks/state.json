@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T17:45:29.797Z",
+  "updated_at": "2026-12-03T18:25:11.246Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -410,6 +410,49 @@
           "note": "OBS-001 validada e publicada; Issue #9 criada pelo terminal."
         }
       ]
+    },
+    "DOC-001": {
+      "title": "Instruções de execução e interação",
+      "agent": "documentation",
+      "issue": "#10",
+      "complexity": "simples",
+      "phase": "validation",
+      "final_stage": "none",
+      "priority": 1,
+      "depends_on": [
+        "VAL-001"
+      ],
+      "owned_paths": [
+        "comandos.txt"
+      ],
+      "touches_lockfile": false,
+      "runs_alone": true,
+      "spec": "specs/tasks/backlog/DOC-001.md",
+      "status": "validated",
+      "attempt": 1,
+      "updated_at": "2026-12-03T18:25:11.246Z",
+      "implementation": {
+        "status": "done",
+        "summary": null,
+        "report": "specs/tasks/reports/DOC-001/attempt-1.md",
+        "started_at": "2026-12-03T18:25:11.184Z",
+        "finished_at": "2026-12-03T18:25:11.225Z"
+      },
+      "validation": {
+        "status": "passed",
+        "attempt": 1,
+        "summary": "Guia conferido com CLI real; demo e acesso HTTP local/Docker passaram.",
+        "report": "specs/tasks/reports/DOC-001/attempt-1.md",
+        "source": "orchestrator",
+        "at": "2026-12-03T18:25:11.246Z"
+      },
+      "delivery": {
+        "status": "pending",
+        "report": null
+      },
+      "blockers": [],
+      "notes": [],
+      "agent_assigned": "documentation"
     }
   },
   "log": [
@@ -682,6 +725,41 @@
     {
       "at": "2026-12-03T17:45:29.797Z",
       "task": "VAL-001",
+      "from": "review",
+      "to": "validated",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T18:25:11.164Z",
+      "task": "DOC-001",
+      "from": null,
+      "to": "pending",
+      "note": "adicionada a partir do backlog"
+    },
+    {
+      "at": "2026-12-03T18:25:11.184Z",
+      "task": "DOC-001",
+      "from": "pending",
+      "to": "ready",
+      "note": "promovida automaticamente no despacho"
+    },
+    {
+      "at": "2026-12-03T18:25:11.184Z",
+      "task": "DOC-001",
+      "from": "ready",
+      "to": "in_progress",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T18:25:11.225Z",
+      "task": "DOC-001",
+      "from": "in_progress",
+      "to": "review",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T18:25:11.246Z",
+      "task": "DOC-001",
       "from": "review",
       "to": "validated",
       "note": null
