@@ -3,12 +3,21 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        DATAOPS_UID: "${DATAOPS_UID:-1000}"
+        DATAOPS_GID: "${DATAOPS_GID:-1000}"
     image: dataops-ai:local
     init: true
+    user: "${DATAOPS_UID:-1000}:${DATAOPS_GID:-1000}"
+    hostname: localhost
+    environment:
+      HOME: /tmp
+      SPARK_USER: dataops
+      JAVA_TOOL_OPTIONS: "-Duser.home=/tmp -Duser.name=dataops"
     network_mode: none
     read_only: true
     tmpfs:
-      - /tmp:rw,noexec,nosuid,size=128m
+      - /tmp:rw,exec,nosuid,size=1g
     volumes:
       - ./data:/workspace/data:rw
     deploy:

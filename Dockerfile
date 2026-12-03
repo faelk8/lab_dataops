@@ -12,6 +12,7 @@ COPY pyproject.toml poetry.lock README.md ./
 COPY src ./src
 COPY alembic.ini ./
 COPY migrations ./migrations
+COPY pipelines ./pipelines
 RUN poetry sync --only main
 
 FROM python:3.12.12-slim-bookworm AS runtime
@@ -28,10 +29,16 @@ RUN apt-get update \
     && groupadd --system dataops \
     && useradd --system --gid dataops --create-home --home-dir /home/dataops dataops
 
+ARG DATAOPS_UID=1000
+ARG DATAOPS_GID=1000
+RUN groupmod --gid "${DATAOPS_GID}" dataops \
+    && usermod --uid "${DATAOPS_UID}" --gid "${DATAOPS_GID}" dataops
+
 COPY --from=build /workspace/.venv /workspace/.venv
 COPY --from=build /workspace/src /workspace/src
 COPY --from=build /workspace/alembic.ini /workspace/alembic.ini
 COPY --from=build /workspace/migrations /workspace/migrations
+COPY --from=build /workspace/pipelines /workspace/pipelines
 RUN mkdir -p /workspace/data \
     && chown -R dataops:dataops /workspace /home/dataops
 
