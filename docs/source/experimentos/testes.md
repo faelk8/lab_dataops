@@ -1,5 +1,7 @@
 # Testes e verificações
 
+A pasta `tests/` e os workflows `.github/` ficam somente locais, conforme as regras de ignore do proprietário. Um clone novo não inclui a suíte nem CI remoto; execute pytest apenas na instalação que preserva os testes locais.
+
 ```bash
 poetry check
 poetry run pytest -q

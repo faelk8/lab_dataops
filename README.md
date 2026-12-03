@@ -88,6 +88,8 @@ Abra **http://127.0.0.1:8000**. Durante edição: `make -C docs live`. O Makefil
 
 ## Verificações
 
+A suíte `tests/`, as especificações `specs/`, `AGENTS.md` e as configurações `.github/` são mantidas somente localmente por decisão do proprietário. O comando pytest abaixo requer a cópia local dos testes; um clone novo não contém essa suíte nem os workflows de CI. Os resultados registrados referem-se à validação local anterior.
+
 ```bash
 poetry check
 poetry run pytest -q
