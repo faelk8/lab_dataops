@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T12:35:29.188Z",
+  "updated_at": "2026-12-03T13:36:10.271Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -256,20 +256,23 @@
       "touches_lockfile": false,
       "runs_alone": true,
       "spec": "specs/tasks/backlog/LAKE-001.md",
-      "status": "in_progress",
+      "status": "validated",
       "attempt": 1,
-      "updated_at": "2026-12-03T12:35:29.188Z",
+      "updated_at": "2026-12-03T13:36:10.270Z",
       "implementation": {
-        "status": "in_progress",
-        "summary": null,
-        "report": null,
-        "started_at": "2026-12-03T12:35:29.188Z"
+        "status": "done",
+        "summary": "Revisão raiz: pipeline Spark e atraso configurável validados; replay comparado em warehouses isolados. Limitações do replay no mesmo diretório registradas.",
+        "report": "specs/tasks/reports/LAKE-001/attempt-1.md",
+        "started_at": "2026-12-03T12:35:29.188Z",
+        "finished_at": "2026-12-03T13:35:53.916Z"
       },
       "validation": {
-        "status": "not_started",
-        "attempt": 0,
-        "summary": null,
-        "report": null
+        "status": "passed",
+        "attempt": 1,
+        "summary": "62 testes passaram com os seis outputs Spark persistidos; Poetry, Ruff, formatação, mypy, backlog e diff-check passaram.",
+        "report": "specs/tasks/reports/LAKE-001/attempt-1.md",
+        "source": "orchestrator",
+        "at": "2026-12-03T13:36:10.270Z"
       },
       "delivery": {
         "status": "pending",
@@ -478,6 +481,20 @@
       "from": "ready",
       "to": "in_progress",
       "note": "Implementação iniciada após validação local de QUALITY-001."
+    },
+    {
+      "at": "2026-12-03T13:35:53.916Z",
+      "task": "LAKE-001",
+      "from": "in_progress",
+      "to": "review",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T13:36:10.270Z",
+      "task": "LAKE-001",
+      "from": "review",
+      "to": "validated",
+      "note": null
     }
   ]
 }
