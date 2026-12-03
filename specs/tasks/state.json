@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "DataOps AI",
   "iteration": "1",
-  "updated_at": "2026-12-03T17:33:34.264Z",
+  "updated_at": "2026-12-03T17:45:29.797Z",
   "tasks": {
     "PLAN-001": {
       "title": "Definir a base técnica do laboratório",
@@ -374,25 +374,30 @@
         "tests/unit/experiments/**",
         "tests/integration/experiments/**",
         "data/experiments/**",
-        "scripts/run_demo.py"
+        "scripts/run_demo.py",
+        "Dockerfile",
+        "compose.yaml"
       ],
       "touches_lockfile": false,
       "runs_alone": true,
       "spec": "specs/tasks/backlog/VAL-001.md",
-      "status": "in_progress",
+      "status": "validated",
       "attempt": 1,
-      "updated_at": "2026-12-03T17:33:34.264Z",
+      "updated_at": "2026-12-03T17:45:29.797Z",
       "implementation": {
-        "status": "in_progress",
+        "status": "done",
         "summary": null,
-        "report": null,
-        "started_at": "2026-12-03T17:33:34.264Z"
+        "report": "specs/tasks/reports/VAL-001/attempt-1.md",
+        "started_at": "2026-12-03T17:33:34.264Z",
+        "finished_at": "2026-12-03T17:45:29.777Z"
       },
       "validation": {
-        "status": "not_started",
-        "attempt": 0,
-        "summary": null,
-        "report": null
+        "status": "passed",
+        "attempt": 1,
+        "summary": "Raiz conferiu suíte 78 testes e evidências Spark→Gold→SQLite local e Docker offline non-root, replay 33 sem crescimento; limites da matriz registrados.",
+        "report": "specs/tasks/reports/VAL-001/attempt-1.md",
+        "source": "orchestrator",
+        "at": "2026-12-03T17:45:29.797Z"
       },
       "delivery": {
         "status": "pending",
@@ -404,8 +409,7 @@
           "at": "2026-12-03T17:33:34.264Z",
           "note": "OBS-001 validada e publicada; Issue #9 criada pelo terminal."
         }
-      ],
-      "agent_assigned": "data-engineer"
+      ]
     }
   },
   "log": [
@@ -667,6 +671,20 @@
       "from": "ready",
       "to": "in_progress",
       "note": "OBS-001 validada e publicada; Issue #9 criada pelo terminal."
+    },
+    {
+      "at": "2026-12-03T17:45:29.777Z",
+      "task": "VAL-001",
+      "from": "in_progress",
+      "to": "review",
+      "note": null
+    },
+    {
+      "at": "2026-12-03T17:45:29.797Z",
+      "task": "VAL-001",
+      "from": "review",
+      "to": "validated",
+      "note": null
     }
   ]
 }
