@@ -35,6 +35,12 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command")
     commands.add_parser("healthcheck", help="Confirma que o processo pode responder localmente.")
+    experiment = commands.add_parser("experiment", help="Executa experimento sintético offline.")
+    experiment.add_argument("--output-dir", type=Path, default=Path("data/experiments/local"))
+    experiment.add_argument("--seed", type=int, default=42)
+    experiment.add_argument("--records-per-dataset", type=int, default=4)
+    experiment.add_argument("--database", type=Path, default=None)
+    experiment.add_argument("--spark", action="store_true", help="Materializa e importa Gold real.")
     generate = commands.add_parser("generate", help="Gera eventos sintéticos e manifesto separado.")
     generate.add_argument("--seed", type=int, default=42, help="Seed determinística (padrão: 42).")
     generate.add_argument(
@@ -114,6 +120,53 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
     if args.command == "healthcheck":
+        return 0
+    if args.command == "experiment":
+        from dataops_ai.application.experiments.runner import run_experiment
+
+        try:
+            database = _use_database(args.database)
+            upgrade_database(database)
+            experiment_result = run_experiment(
+                args.output_dir,
+                SqlAlchemyIncidentRepository(database),
+                destination_id=str(database.url),
+                seed=args.seed,
+                records=args.records_per_dataset,
+            )
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
+        try:
+            if args.spark:
+                from dataops_ai.application.experiments.runner import CLOCK, experiment_policy
+                from dataops_ai.infrastructure.ingestion.batch import read_observed
+                from dataops_ai.infrastructure.pipelines.gold import read_gold
+                from dataops_ai.infrastructure.pipelines.local_run import run_local_pipeline
+
+                generated = generate_dataset(args.seed, Scenario.NORMAL, args.records_per_dataset)
+                input_path, _ = write_generation(generated, args.output_dir / "spark-input")
+                warehouse = run_local_pipeline(input_path, args.output_dir / "spark")
+                for dataset in DatasetName:
+                    quality = evaluate_quality(
+                        read_observed(input_path, dataset.value, generated.run_id),
+                        experiment_policy(dataset, args.records_per_dataset),
+                        evaluated_at=CLOCK,
+                        run_id=generated.run_id,
+                    )
+                    persist_quality_result(
+                        quality,
+                        SqlAlchemyIncidentRepository(database),
+                        evaluated_at=CLOCK,
+                        gold_metrics=read_gold(
+                            warehouse, run_id=generated.run_id, dataset_id=dataset.value
+                        ),
+                    )
+                experiment_result["spark_warehouse"] = str(warehouse)
+        except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+            parser.error(str(error))
+        print(
+            json.dumps({key: value for key, value in experiment_result.items() if key != "units"})
+        )
         return 0
     if args.command == "generate":
         datasets = tuple(DatasetName) if args.dataset == "all" else (DatasetName(args.dataset),)
