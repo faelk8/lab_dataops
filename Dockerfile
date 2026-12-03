@@ -10,6 +10,8 @@ WORKDIR /workspace
 RUN pip install --no-cache-dir "poetry==${POETRY_VERSION}"
 COPY pyproject.toml poetry.lock README.md ./
 COPY src ./src
+COPY alembic.ini ./
+COPY migrations ./migrations
 RUN poetry sync --only main
 
 FROM python:3.12.12-slim-bookworm AS runtime
@@ -28,6 +30,8 @@ RUN apt-get update \
 
 COPY --from=build /workspace/.venv /workspace/.venv
 COPY --from=build /workspace/src /workspace/src
+COPY --from=build /workspace/alembic.ini /workspace/alembic.ini
+COPY --from=build /workspace/migrations /workspace/migrations
 RUN mkdir -p /workspace/data \
     && chown -R dataops:dataops /workspace /home/dataops
 
